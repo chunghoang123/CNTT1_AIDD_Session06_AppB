@@ -22,7 +22,7 @@ export default function Rooms({date, setDate, onBook}) {
   return (
     <section>
       <h1>Phòng họp</h1>
-      <DateInput value={date} onChange={setDate} />
+      <DateInput value={date} onChange={setDate} box />
       <div className="cards">
         {rooms.map((room) => {
           const slots = bookings.filter((b) => b.roomId === room.id);

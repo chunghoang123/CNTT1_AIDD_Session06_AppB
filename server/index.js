@@ -29,7 +29,7 @@ createServer(async (request, response) => {
       response,
       200,
       db
-        .prepare(`SELECT ${columns} FROM bookings b JOIN rooms r ON r.id = b.room_id WHERE b.owner = 'Nam' AND b.status = 'booked' ORDER BY b.date, b.start_time`)
+        .prepare(`SELECT ${columns} FROM bookings b JOIN rooms r ON r.id = b.room_id WHERE b.owner = 'Nam' ORDER BY b.status = 'cancelled', b.date, b.start_time`)
         .all(),
     );
   }

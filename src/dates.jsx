@@ -22,7 +22,7 @@ const parseDate = (text) => {
 };
 
 // Ô nhập ngày hiển thị dd/mm/yyyy; giá trị trả ra là YYYY-MM-DD.
-export function DateInput({value, onChange, label = 'Ngày'}) {
+export function DateInput({value, onChange, label = 'Ngày', box = false}) {
   const [text, setText] = useState(formatDate(value));
   const [lastValue, setLastValue] = useState(value);
   if (value !== lastValue) {
@@ -31,8 +31,8 @@ export function DateInput({value, onChange, label = 'Ngày'}) {
   }
   const invalid = parseDate(text) === null;
   return (
-    <label className="date-field">
-      {label}:{' '}
+    <label className={box ? 'date-field date-box' : 'date-field'}>
+      <span>{label}:</span>{' '}
       <input
         type="text"
         inputMode="numeric"

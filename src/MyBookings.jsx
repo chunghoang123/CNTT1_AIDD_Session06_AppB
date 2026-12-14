@@ -29,21 +29,31 @@ export default function MyBookings({onBook}) {
         </div>
       ) : (
         <div className="cards">
-          {bookings.map((b) => (
-            <article className="card" key={b.id}>
-              <h2>{b.title}</h2>
-              <p>{b.roomName}</p>
-              <p>{formatDate(b.date)} · {b.startTime}–{b.endTime}</p>
-              {confirming === b.id ? (
-                <div className="actions">
-                  <button className="primary" onClick={() => cancel(b.id)}>Chắc chắn hủy</button>
-                  <button className="outline" onClick={() => setConfirming(null)}>Giữ lại</button>
+          {bookings.map((b) => {
+            const cancelled = b.status === 'cancelled';
+            return (
+              <article className="card" key={b.id}>
+                <h2>{b.title}</h2>
+                <p>{b.roomName}</p>
+                <p>{formatDate(b.date)} · {b.startTime}–{b.endTime}</p>
+                <div className="status-row">
+                  <span className={`badge ${cancelled ? 'cancelled' : 'booked'}`}>
+                    {cancelled ? 'Đã hủy' : 'Đã đặt'}
+                  </span>
                 </div>
-              ) : (
-                <button className="outline" onClick={() => setConfirming(b.id)}>Hủy lịch</button>
-              )}
-            </article>
-          ))}
+                {!cancelled && (
+                  confirming === b.id ? (
+                    <div className="actions">
+                      <button className="primary" onClick={() => cancel(b.id)}>Chắc chắn hủy</button>
+                      <button className="outline" onClick={() => setConfirming(null)}>Giữ lại</button>
+                    </div>
+                  ) : (
+                    <button className="outline" onClick={() => setConfirming(b.id)}>Hủy lịch</button>
+                  )
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
     </section>
